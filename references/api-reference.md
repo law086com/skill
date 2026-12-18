@@ -1066,8 +1066,8 @@ GET /calendar?type=3&linkid={client_hashid}
 | content | string | 日程内容 |
 | htime | int | 开始时间戳 |
 | endtime | int | 结束时间戳（0 表示无结束时间） |
-| htime_text | string | 开始时间文本（YYYY-MM-DD HH:mm） |
-| endtime_text | string | 结束时间文本 |
+| htime_text | string | 开始时间文本；全天日程为 YYYY-MM-DD，否则为 YYYY-MM-DD HH:mm |
+| endtime_text | string | 结束时间文本；全天日程为 YYYY-MM-DD，否则为 YYYY-MM-DD HH:mm |
 | huser | string | 主办人 UID（hashid 编码） |
 | huser_text | string | 主办人姓名 |
 | assit | string | 协办人 UID 列表（hashid 编码，逗号分隔） |
@@ -1081,7 +1081,8 @@ GET /calendar?type=3&linkid={client_hashid}
 | time_cost_text | string | 时间花费可读格式，如 "1.5小时"、"0小时" |
 | case_name | string | 关联案件名称（仅 type=1 时有值） |
 | allday | int | 是否全天: 0=否, 1=是 |
-| remind_time | string | 提醒时间 |
+| allday_text | string | 是否全天文本：全天/空 |
+| remind_time | string | 提醒时间（Y-m-d H:i:s；无提醒为 null） |
 | repeat_rule | string/json | 重复规则 |
 | is_private | int | 是否私密: 0=否, 1=是 |
 | add_uid | string | 创建人 UID（hashid 编码） |
@@ -1111,8 +1112,8 @@ Scope: `calendar.write`
 | hstatus | int | 否 | 状态: 0=待办(默认), 1=已办（只允许这两个值） |
 | assit | string | 否 | 协办人UID列表，逗号分隔的 hashid（来自 GET /team/members，如 "aB3xKp,mN9wRq"） |
 | huser | string | 否 | 主办人 UID（hashid，单人，来自 GET /team/members）。⚠️ **团队/律所管理员或拥有者可用**（含律所顶层 OWNER 全所范围），用于"派活/指派主办"场景；非管理员/拥有者传入会被忽略（主办人恒为调用者本人）。详见下方「主办人指派规则」 |
-| allday | int | 否 | 是否全天: 0=否, 1=是 |
-| remind_time | string | 否 | 提醒时间 |
+| allday | int | 否 | 是否全天: 0=否, 1=是（默认 0）。传 1 时 `htime`/`endtime` 只取日期：开始归零为 00:00:00、结束归到当天 23:59:59，`time_cost` 强制为 0 |
+| remind_time | string | 否 | 提醒时间，格式 `YYYY-MM-DD HH:mm[:ss]`，必须是未来时间（建议至少提前 5 分钟）。不传=不提醒；传空串/null=清空。`hstatus=1`（已办）时强制清空。`remind` 不是本接口字段，不要传 |
 | org_id | string | 否 | **律所拥有者专属**：目标组织 ID（hashid），把新日程归属到本所内任意子团队；不在全所集合则报错「目标组织不在本所范围」；未传默认 PAT 绑定 org。非 owner 只能传自身 org（或不传） |
 | related_process_id | string | 否 | 关联的**案件程序** ID（hashid，来自 `GET /cases/{code}` 的 `processes[].id`）。仅 `type=1`（案件日程）有效。**录传票/开庭必填**——见下方「传票/开庭日程」 |
 | sync_trial_time | int | 否 | `1` = 把本日程的 `htime` 回写为该程序的开庭日期；`0`/不传 = 只关联不回写。只允许 0/1，且必须与 `related_process_id` 同传 |
@@ -1154,13 +1155,13 @@ Scope: `calendar.write`
 > - 同时传 `huser` 和 `assit` 时，`huser` 参数优先。
 > - 指定不属于目标 org 的员工时按现有规则拒绝（与 `assit` 校验一致）。
 
-**响应**: 返回创建的日程数据（含自动生成的 rcode）。
+**响应**: 返回创建的日程数据（含自动生成的 rcode、`allday_text`、`htime_text`、`endtime_text`、`remind_time` 等）。
 
 ### PUT /calendar/{id} - 更新日程/记录
 
 Scope: `calendar.write`
 
-**这是日程和办案记录的统一更新入口**，支持更新所有字段。`PATCH /records/{id}` 已废弃，所有更新操作统一使用此端点。
+**这是日程和办案记录的统一更新入口**，支持更新下列字段。`PATCH /records/{id}` 已废弃，所有更新操作统一使用此端点。
 
 > **律所拥有者可跨子团队编辑**：owner 的 PAT 可更新全所任意日程/记录（保留记录自身 org_id）；成员校验按记录自身 org。
 >
@@ -1184,12 +1185,16 @@ Scope: `calendar.write`
 | huser | string | 否 | 主办人 UID（hashid，单人，来自 GET /team/members），不传则不变。⚠️ 只能指定一个主办人 |
 | assit | string | 否 | 协办人UID列表，逗号分隔的 hashid（来自 GET /team/members），传空字符串清空，不传则不变 |
 | stage | string | 否 | 案件阶段 ID（hashid，来自 GET /cases/{code}/stages），传空字符串清空 |
+| allday | int | 否 | 是否全天: 0=否, 1=是。传 1 时按最终 `htime`/`endtime` 的日期归一化为全天（00:00:00 - 23:59:59），`time_cost` 强制为 0；未传保持原值 |
+| remind_time | string | 否 | 提醒时间，格式 `YYYY-MM-DD HH:mm[:ss]`，必须是未来时间（建议至少提前 5 分钟）。不传=保持原值；传空串/null=清空；`hstatus=1` 时强制清空 |
 | related_process_id | string | 否 | 关联/改关联的**案件程序** ID（hashid，来自 `GET /cases/{code}` 的 `processes[].id`）。仅 `type=1` 有效。改关联只影响本次指定的程序，旧程序的开庭日期不受影响。契约与报错同 `POST /calendar` 的「传票/开庭日程」 |
 | sync_trial_time | int | 否 | `1` = 把本日程的 `htime`（未传时用记录原 `htime`）回写为该程序的开庭日期；只允许 0/1，需与 `related_process_id` 同传 |
 
 > 至少提供一个更新字段（**只传 `related_process_id` 也算有更新**，用于把既有日程补关联到程序，或配 `sync_trial_time=1` 重推开庭日期）。
+> 只传 `remind_time` 或只传 `allday` 也算有更新，不再返回「没有可更新的字段」。
+> `remind` 不是案件云字段；请统一使用 `remind_time`。
 
-**响应**: 返回更新后的完整数据（含 `stage_name`、`huser_text`、`assit_text` 等）。
+**响应**: 返回更新后的完整数据（含 `stage_name`、`huser_text`、`assit_text`、`allday_text`、`htime_text`、`endtime_text`、`remind_time` 等）。
 
 ---
 

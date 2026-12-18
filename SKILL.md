@@ -1,6 +1,6 @@
 ---
 name: law086
-version: 2.12.0
+version: 2.13.0
 display_name: 案件云-律师案件日程团队管理
 display_name_en: Law086 AI Assistant
 description_zh: '让律师通过自然语言操作案件云：查询案件列表和详情、创建案件、更新案件进度和状态、更新委托时间（接案/委案日期）、读写案件程序与案号、读写法官（承办人员）信息、读写案件自定义字段、案件结案与归档（含取消）、管理日程和办案记录（含录传票/开庭时间）、查看和更新客户信息、创建客户、查看项目信息、创建项目、查看财务记录/应收款/费用支出/收入分配/收支流水/财务统计分析与单业务财务概览（仅团队版/律所版拥有者）、收款记录管理、生成文书模板、查询合同、新增合同、更新合同。'
@@ -98,7 +98,7 @@ python3 scripts/api.py POST /calendar '{"title":"开庭","htime":"2026-05-10 14:
 | PATCH | /cases/{code}/files/{fileId} | 移动文件到文件夹（folder_id=0 移回根；存量文件归位用） |
 | GET | /cases/{code}/files/{fileId}/url | 获取文件访问链接 |
 | GET | /calendar | 日程/记录列表（支持 type+linkid 按案件/项目/客户筛选；分页接口，只取首页） |
-| POST | /calendar | 创建日程（必填: title/htime/endtime/type；可选: huser 主办人UID(管理员/拥有者)、assit 协办人UID列表、related_process_id+sync_trial_time 录传票/开庭） |
+| POST | /calendar | 创建日程（必填: title/htime/endtime/type；可选: huser 主办人UID(管理员/拥有者)、assit 协办人UID列表、allday 全天、remind_time 提醒时间、related_process_id+sync_trial_time 录传票/开庭） |
 | PUT | /calendar/{id} | 更新日程/记录（状态、人员、时间、阶段等，统一更新入口） |
 | GET | /team/members | 团队成员列表（个人空间不可用） |
 | GET | /clients | 客户列表（keyword 搜索；分页接口，只取首页） |
