@@ -1,6 +1,6 @@
 ---
 name: law086
-version: 2.13.0
+version: 2.13.1
 display_name: 案件云-律师案件日程团队管理
 display_name_en: Law086 AI Assistant
 description_zh: '让律师通过自然语言操作案件云：查询案件列表和详情、创建案件、更新案件进度和状态、更新委托时间（接案/委案日期）、读写案件程序与案号、读写法官（承办人员）信息、读写案件自定义字段、案件结案与归档（含取消）、管理日程和办案记录（含录传票/开庭时间）、查看和更新客户信息、创建客户、查看项目信息、创建项目、查看财务记录/应收款/费用支出/收入分配/收支流水/财务统计分析与单业务财务概览（仅团队版/律所版拥有者）、收款记录管理、生成文书模板、查询合同、新增合同、更新合同。'
@@ -284,20 +284,21 @@ python3 scripts/api.py POST /calendar '{"title":"开庭","htime":"2026-05-10 14:
 
 1. AI 调用 `GET /enums` 获取枚举字典（取 `case_type` 案件类型、`case_unit_type` 受理单位类型等）
 2. AI 收集用户输入：`type`（案件类型 1-5）+ `privyc_data`（当事人，至少一个含 name）+ 其他可选字段
-3. AI 按枚举值把人类可读描述（如"民事案件"）映射为数字（如 1），把当事人原被告关系映射为 `type`(1=原告方/委托方、2=被告方/对方)
-4. **当事人身份用 `c_type`（委托方属性）优先**：用户说"上诉人/被上诉人/申请执行人/被执行人/申请人…"时，给该当事人传 `c_type`（中文名或代码均可，如 `{"name":"李凯达","c_type":"上诉人"}`）——**不必再传 `type`**（由 c_type 自动推导，案件名也会拼对）。**只传 type 不传 c_type 的当事人会被一律显示为"原告/被告"**，二审/再审/执行案件务必带上。枚举表见 references/api-reference.md 的 POST /cases 一节
-4. AI 展示人类可读的确认信息（案件类型、当事人列表、案由、审理程序等），等待用户确认
+3. AI 按枚举值把人类可读描述（如"民事案件"）映射为数字（如 1），并把每位当事人拆成**两个独立字段**：
+   - **`type`（是否我方委托方）**：`1=委托方（我方代理的当事人）`、`2=对方当事人`。**不要和原/被告画等号**——代理被告时，被告传 `type: 1`、原告传 `type: 2`！
+   - **`c_type`（诉讼地位/属性）**：传中文名或代码（如 `"原告"`、`"被告"`、`"上诉人"`、`"被上诉人"`、`"申请执行人"`、`"被执行人"`、`"第三人"` 等）。**二审/再审/执行及代理被告案件务必同时传 `type` 和 `c_type`**；只传 `c_type` 不传 `type` 时，后端仅会按攻防位缺省推导（进攻方→1、防御方→2），**代理被告/被上诉人/被执行人若漏传 `type` 会错标为"对方"**。枚举表见 `references/api-reference.md` 的 `POST /cases` 一节
+4. AI 展示人类可读的确认信息（案件类型、当事人列表含「委托方/对方 + 诉讼地位」、案由、审理程序等），等待用户确认
 5. 用户确认后，AI 调用 `POST /cases` 创建
 6. 创建成功后返回 `{ case_code, c_num, id, case_name }`
 7. **若用户录入的是已结案/已归档的案件**：创建后链式补调 `POST /cases/{code}/close`（结案日期、结案状态、胜诉金额）和/或 `POST /cases/{code}/archive`（归档日期、归档人、保管地）。`POST /cases` 本身**不能**带结案/归档日期（新建的案件一律是"在办"），漏掉这一步案件会永远显示"在办"。若 close/archive 返回"该律所已开启结案/归档审批"的报错，告知用户需到 OA 端提交审批申请（需 `cases.close` / `cases.archive` 权限）
 
 **必填**：`type`（1-5 整数）+ `privyc_data`（JSON 字符串，至少一个对象含非空 name）。
 
-**自动生成（客户端不要传）**：`case_code`、`c_num`（留空按组织序号生成）、案件名（未传 `case_name` 时按"原告名 诉 被告名"拼接，识别不出原被告用"类型+日期"兜底）、主办律师（自动写入 related_worker = PAT 调用者）。
+**自动生成（客户端不要传）**：`case_code`、`c_num`（留空按组织序号生成）、案件名（未传 `case_name` 时优先按 `c_type` 攻防位拼"原告/上诉人 诉 被告/被上诉人"，即使代理被告也不会拼反；未传 `c_type` 时回退按 `type` 拼接，识别不出用"类型+日期"兜底）、主办律师（自动写入 related_worker = PAT 调用者）。
 
 **批量导入（Excel/表格）常见可选字段**：`pr_time`（委托时间/接案日期，不传=当天）、`process_code`（案件程序）、`anhao`（案号）、`anyou`、`case_mark`、`judge_data`（法官/承办人员）、`custom_fields`（自定义字段，如"诉请""律师建议"）、`charge_data`（收费方式）。⚠️ **接案日期、法官、案件程序、案号在 Open API 都有原生落点**（`pr_time` / `judge_data` / `process_code` / `anhao`），不要去建自定义字段代替 —— 自定义字段不参与 OA 的办理天数、统计、「承办人员」列以及「案件程序/案号」列。已存在的老案件要补录这些字段，用 `PATCH /cases/{code}`（见下方「法官/承办人员（judge_data）与委托时间（pr_time）」与「案件程序 / 案号：两套存储」）。⚠️ **收费方式 `charge_data` 只给类型即可**（如"风险代理"→ `[{"charge_type":2}]`）：`pay_type`（收费类别）和金额都是可选的，**用户没给的类别/金额不要自行编造**，留空由用户在 OA 补选；同类型重提交不带 `pay_type` 会把类别清回未定。
 
-**关键**：当事人原被告关系决定自动生成的案件名拼接，尽量引导用户指明谁是原告/委托方（type=1）、谁是被告/对方（type=2）。
+**关键**：`type`（是否我方委托方）与 `c_type`（诉讼地位）互相独立、互不覆盖。创建或修改当事人前，务必确认**我方代理哪一方**（该方 `type=1`，对方 `type=2`）以及各自的**诉讼地位**（`c_type`）；用户纠正代理关系时，直接用 `PATCH /cases/{code}` 的 `privyc_data` 修改 `type` 即可。
 
 ### 案件自定义字段读写
 
@@ -511,9 +512,9 @@ AI Agent 可以为案件上传文件、查看附件列表、获取文件访问�
 | "查询我的案件" | 案件列表 | `GET /cases`（只取首页 20 条，引导用户给关键词/状态/类型缩小范围；禁止全量翻页。统计数量改用 `GET /dashboard`） |
 | "张三案件进度" | 搜索案件 | `GET "/cases?keyword=张三"` |
 | "在办案件" | 筛选状态 | `GET "/cases?g_status=1"`（只取首页，命中数看 total） |
-| "创建案件：张三诉李四，民事借款纠纷" | 创建案件 | `GET /enums` → 收集 type/当事人 → 确认 → `POST /cases '{"type":1,"privyc_data":"[{\"name\":\"张三\",\"type\":1},{\"name\":\"李四\",\"type\":2}]","anyou":"借款纠纷"}'` |
-| "新建一个民事案件，原告王五，被告赵六" | 创建案件（原被告） | `GET /enums` → 确认 → `POST /cases '{"type":1,"privyc_data":"[{\"name\":\"王五\",\"type\":1},{\"name\":\"赵六\",\"type\":2}]"}'` |
-| "登记一个刑事案件" | 创建案件（仅一方） | `GET /enums` → 收集当事人 → 确认 → `POST /cases '{"type":4,"privyc_data":"[{\"name\":\"某某\",\"type\":1}]"}'` |
+| "创建案件：张三诉李四，民事借款纠纷（我方代理原告）" | 创建案件（代理原告） | `GET /enums` → 收集 type/当事人 → 确认 → `POST /cases '{"type":1,"privyc_data":"[{\"name\":\"张三\",\"type\":1,\"c_type\":\"原告\"},{\"name\":\"李四\",\"type\":2,\"c_type\":\"被告\"}]","anyou":"借款纠纷"}'` |
+| "新建一个民事案件，原告稀庆峰，被告俞越，我方代理被告" | 创建案件（代理被告） | `GET /enums` → 确认 → `POST /cases '{"type":1,"privyc_data":"[{\"name\":\"稀庆峰\",\"type\":2,\"c_type\":\"原告\"},{\"name\":\"俞越\",\"type\":1,\"c_type\":\"被告\"}]"}'`（被告传 `type:1`，案件名仍自动拼「稀庆峰 诉 俞越」） |
+| "登记一个刑事案件" | 创建案件（仅一方） | `GET /enums` → 收集当事人 → 确认 → `POST /cases '{"type":4,"privyc_data":"[{\"name\":\"某某\",\"type\":1,\"c_type\":\"被告人\"}]"}'` |
 | "案件ABC123详情" | 案件详情 | `GET /cases/ABC123` |
 | "案件ABC123的自定义字段有哪些/当前值是什么" | 读自定义字段 | `GET /cases/ABC123`（读 `custom_fields` 数组；定义不明先 `GET /cases/create-form`） |
 | "把案件ABC123的争议类型改成一审" | 写自定义字段 | `GET /cases/create-form` 取字段 key → `PATCH /cases/ABC123 '{"custom_fields":"{\"cusfields_id_xxx\":\"一审\"}"}'`（值须来自 options） |
@@ -569,9 +570,11 @@ AI Agent 可以为案件上传文件、查看附件列表、获取文件访问�
 | "按风险代理收费，比例8%，基础费1万" | 收费方式 | `POST /cases` / `PATCH /cases/{code}` 带 `charge_data: [{"charge_type":2,"pay_type":4,"rate":8,"risk_rate_type":1,"fixed_amount":10000}]`（全量替换，改收费方式同理） |
 | "查一下这个案子的收费方式" | 收费明细 | `GET /cases/{code}` 读 `charges[]`（charge_type_text/pay_type_text/金额） |
 | "录入一个已结案的案件" | 创建+结案 | 先 `POST /cases` 创建 → 再 `POST /cases/{code}/close '{"j_time":"...","ja_status":...}'` 补结案（**漏第二步案件会停在"在办"**） |
-| "录入二审案件：李凯达上诉，对方展创未来" | 二审案 | `POST /cases '{"type":1,"privyc_data":"[{\"name\":\"李凯达\",\"c_type\":\"上诉人\"},{\"name\":\"展创未来\",\"c_type\":\"被上诉人\"}]"}'`（**不传 c_type 会显示成原告/被告**） |
-| "录入执行案件" | 执行案 | 同上，c_type 用 `申请执行人` / `被执行人` |
-| "把XX案的原告改成上诉人" | 改当事人属性 | `PATCH /cases/{code} '{"privyc_data":{"action":"add","privyc":[{"name":"XX","c_type":"上诉人"}]}}'`（同名原地更新）；多人全换用 `action:replace` |
+| "录入二审案件：我方代理上诉人李凯达，对方被上诉人展创未来" | 二审案（代理上诉方） | `POST /cases '{"type":1,"privyc_data":"[{\"name\":\"李凯达\",\"type\":1,\"c_type\":\"上诉人\"},{\"name\":\"展创未来\",\"type\":2,\"c_type\":\"被上诉人\"}]"}'`（**不传 c_type 会显示成原告/被告**） |
+| "录入二审案件：我方代理被上诉人展创未来，上诉人李凯达" | 二审案（代理被上诉方） | `POST /cases '{"type":1,"privyc_data":"[{\"name\":\"展创未来\",\"type\":1,\"c_type\":\"被上诉人\"},{\"name\":\"李凯达\",\"type\":2,\"c_type\":\"上诉人\"}]"}'`（**代理防御方必须显式传 `type:1`**） |
+| "录入执行案件" | 执行案 | 同上，`c_type` 用 `申请执行人` / `被执行人`，我方代理的一方传 `type:1`、对方传 `type:2` |
+| "把XX案的原告改成上诉人" | 改当事人诉讼地位 | `PATCH /cases/{code} '{"privyc_data":{"action":"add","privyc":[{"name":"XX","c_type":"上诉人"}]}}'`（同名原地更新，只改 `c_type` 不动原有 `type`）；多人全换用 `action:replace` |
+| "把XX案改成我方代理被告俞越（原告稀庆峰改为对方）" | 修正委托方/对方 | `PATCH /cases/{code} '{"privyc_data":{"action":"add","privyc":[{"name":"俞越","type":1},{"name":"稀庆峰","type":2}]}}'`（同名原地更新，只改 `type` 不动原有 `c_type`） |
 | "XX案达成诉求，胜诉金额10万" | 结案+结果 | `POST /cases/{code}/close '{"j_time":"...","ja_status":1,"suc_amount":100000}'` |
 | "取消XX案的结案" | 取消结案 | **先二次确认** → `POST /cases/{code}/close '{"j_time":null}'` |
 | "把XX案件归档" | 归档 | 先确认案件与归档日期 → `POST /cases/{code}/archive '{"g_time":"2026-09-21"}'`（需 `cases.archive`） |
