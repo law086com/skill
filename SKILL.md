@@ -3,9 +3,9 @@ name: law086
 version: 2.13.1
 display_name: 案件云-律师案件日程团队管理
 display_name_en: Law086 AI Assistant
-description_zh: '让律师通过自然语言操作案件云：查询案件列表和详情、创建案件、更新案件进度和状态、更新委托时间（接案/委案日期）、读写案件程序与案号、读写法官（承办人员）信息、读写案件自定义字段、案件结案与归档（含取消）、管理日程和办案记录（含录传票/开庭时间）、查看和更新客户信息、创建客户、查看项目信息、创建项目、查看财务记录/应收款/费用支出/收入分配/收支流水/财务统计分析与单业务财务概览（仅团队版/律所版拥有者）、收款记录管理、生成文书模板、查询合同、新增合同、更新合同。'
-description_en: 'Let lawyers operate Case Cloud (law086) through natural language: query case lists and details, create cases, update case progress and status, update the engagement/filing date, read and write the case proceeding and case number, read and write judges (court handlers), read and write case custom fields, close and archive cases (including undo), manage schedules and case records, view and update client information, create clients, view project information, create projects, query finance records, receivables, expenses, income distributions, fundflow, finance analytics and business overviews (team/firm owner only), manage payment records, generate document templates, and query, add, and update contracts.'
-description: 案件云(law086) AI集成。让律师通过自然语言操作案件云：查询案件列表和详情、创建案件、更新案件进度和状态、更新委托时间（接案/委案日期）、读写案件程序与案号、读写法官（承办人员）信息、读写案件自定义字段、案件结案与归档（含取消）、管理日程和办案记录（含录传票/开庭时间）、查看和更新客户信息、创建客户、查看项目信息、创建项目、查看财务记录/应收款/费用支出/收入分配/收支流水/财务统计分析与单业务财务概览（仅团队版/律所版拥有者）、收款记录管理、生成文书模板、查询合同、新增合同、更新合同。当用户说"查询案件"、"我的案件"、"创建案件"、"新建案件"、"登记案件"、"录入案件"、"更新案件状态"、"收费方式"、"风险代理"、"按风险代理收费"、"上诉人"、"被上诉人"、"申请执行人"、"被执行人"、"委托方属性"、"自定义字段"、"法官"、"承办法官"、"承办人"、"承办人员"、"审判长"、"接案日期"、"委案日期"、"委托时间"、"立案日期"、"案号"、"案件程序"、"审理程序"、"结案"、"案件结案"、"归档"、"案件归档"、"取消结案"、"取消归档"、"查看日程"、"创建日程"、"查看财务"、"案件云"、"帮我查案件"、"今天有什么安排"、"帮我记录"、"办案记录"、"记录一下"、"添加记录"、"创建办案记录"、"传票"、"开庭"、"开庭时间"、"开庭日期"、"查看客户"、"更新客户"、"创建客户"、"新增客户"、"查看项目"、"创建项目"、"新增项目"、"团队日程"、"应收款"、"收款"、"收款记录"、"未收款"、"待收款"、"已收款"、"逾期"、"应收款汇总"、"财务摘要"、"今年应收"、"今年收款"、"费用支出"、"支出记录"、"成本"、"待报销"、"已报销"、"收入分配"、"提成"、"律师提成"、"待分配"、"收支流水"、"流水"、"财务统计"、"财务分析"、"创收排行"、"收支趋势"、"财务概览"、"案件财务"、"审批已通过"、"查看合同"、"合同列表"、"我的合同"、"新增合同"、"创建合同"、"更新合同"、"合同信息"、"上传文件"、"上传附件"、"案件文件"、"案件附件"、"查看文件"、"下载文件"、"预览文件"时触发此技能。
+description_zh: '让律师通过自然语言操作案件云：查询案件列表和详情、创建案件（支持自定义案件编号）、更新案件进度/状态和案件编号、更新委托时间（接案/委案日期）、读写案件程序与案号、读写法官（承办人员）信息、读写案件自定义字段、案件结案与归档（含取消）、管理日程和办案记录（含录传票/开庭时间）、查看和更新客户信息、创建客户、查看项目信息、创建项目、查看财务记录/应收款/费用支出/收入分配/收支流水/财务统计分析与单业务财务概览（仅团队版/律所版拥有者）、收款记录管理、生成文书模板、查询合同、新增合同、更新合同。'
+description_en: 'Let lawyers operate Case Cloud (law086) through natural language: query case lists and details, create cases (with optional custom case number), update case progress, status, and case number, update the engagement/filing date, read and write the case proceeding and case number, read and write judges (court handlers), read and write case custom fields, close and archive cases (including undo), manage schedules and case records, view and update client information, create clients, view project information, create projects, query finance records, receivables, expenses, income distributions, fundflow, finance analytics and business overviews (team/firm owner only), manage payment records, generate document templates, and query, add, and update contracts.'
+description: 案件云(law086) AI集成。让律师通过自然语言操作案件云：查询案件列表和详情、创建案件（支持自定义案件编号）、更新案件进度/状态和案件编号、更新委托时间（接案/委案日期）、读写案件程序与案号、读写法官（承办人员）信息、读写案件自定义字段、案件结案与归档（含取消）、管理日程和办案记录（含录传票/开庭时间）、查看和更新客户信息、创建客户、查看项目信息、创建项目、查看财务记录/应收款/费用支出/收入分配/收支流水/财务统计分析与单业务财务概览（仅团队版/律所版拥有者）、收款记录管理、生成文书模板、查询合同、新增合同、更新合同。当用户说"查询案件"、"我的案件"、"创建案件"、"新建案件"、"登记案件"、"录入案件"、"更新案件状态"、"案件编号"、"自定义案件编号"、"修改案件编号"、"收费方式"、"风险代理"、"按风险代理收费"、"上诉人"、"被上诉人"、"申请执行人"、"被执行人"、"委托方属性"、"自定义字段"、"法官"、"承办法官"、"承办人"、"承办人员"、"审判长"、"接案日期"、"委案日期"、"委托时间"、"立案日期"、"案号"、"案件程序"、"审理程序"、"结案"、"案件结案"、"归档"、"案件归档"、"取消结案"、"取消归档"、"查看日程"、"创建日程"、"查看财务"、"案件云"、"帮我查案件"、"今天有什么安排"、"帮我记录"、"办案记录"、"记录一下"、"添加记录"、"创建办案记录"、"传票"、"开庭"、"开庭时间"、"开庭日期"、"查看客户"、"更新客户"、"创建客户"、"新增客户"、"查看项目"、"创建项目"、"新增项目"、"团队日程"、"应收款"、"收款"、"收款记录"、"未收款"、"待收款"、"已收款"、"逾期"、"应收款汇总"、"财务摘要"、"今年应收"、"今年收款"、"费用支出"、"支出记录"、"成本"、"待报销"、"已报销"、"收入分配"、"提成"、"律师提成"、"待分配"、"收支流水"、"流水"、"财务统计"、"财务分析"、"创收排行"、"收支趋势"、"财务概览"、"案件财务"、"审批已通过"、"查看合同"、"合同列表"、"我的合同"、"新增合同"、"创建合同"、"更新合同"、"合同信息"、"上传文件"、"上传附件"、"案件文件"、"案件附件"、"查看文件"、"下载文件"、"预览文件"时触发此技能。
 
 
 ---
@@ -83,11 +83,11 @@ python3 scripts/api.py POST /calendar '{"title":"开庭","htime":"2026-05-10 14:
 | GET | /dashboard | 每日概览（今日日程、案件动态、待办） |
 | GET | /search?keyword= | 统一搜索（跨案件+客户+项目） |
 | GET | /enums | 枚举数据字典（案件类型、状态等） |
-| GET | /cases | 案件列表（keyword/g_status/type 筛选；分页接口，只取首页，禁止全量翻页；每项含 anhao 案号、process_text 案件程序、pr_time 委托时间、cb_name **承办人员(法官)**、host_text 主办律师、custom_fields 自定义字段值） |
+| GET | /cases | 案件列表（keyword 按案件名/案件编号 `c_num` 模糊搜索、g_status/type 筛选；分页接口，只取首页，禁止全量翻页；每项含 `c_num` 案件编号、`anhao` 案号、`process_text` 案件程序、`pr_time` 委托时间、`cb_name` **承办人员(法官)**、`host_text` 主办律师、`custom_fields` 自定义字段值） |
 | GET | /cases/{code} | 案件详情（含当事人、阶段、财务、自定义字段 custom_fields/custom_tag、审理程序 processes[] 各带 judges[] 法官与 anhao 案号） |
 | GET | /cases/create-form | 案件自定义字段 schema（含字段键/类型/选项/必填；写自定义字段前先调） |
-| POST | /cases | 创建案件（必填: type/privyc_data；process_code 参考 GET /enums；可选 anhao 案号/pr_time 委托时间/judge_data 法官/custom_fields/custom_tag/charge_data 收费方式）。⚠️ process_code/anhao 会**一并建出审理程序行**，否则 OA 的「案件程序/案号」列空白 |
-| PATCH | /cases/{code} | 更新案件（process_code/case_mark/anhao/degree/charge_desc/c_amount/w_fee/fee_mark/fee_subject/current_stage_id/anyou/related_process_id 指定审理程序/unit_name+unit_type/stage_text/pr_time 委托时间/judge_data 法官 replace·add·delete/custom_fields/custom_tag/privyc_data 当事人 replace·add·delete/charge_data 收费方式全量替换）⚠️ unit_name 与 unit_type 须同时提供；pr_time 不可传空；多程序案件改 anhao/受理单位须传 related_process_id |
+| POST | /cases | 创建案件（必填: type/privyc_data；process_code 参考 GET /enums；可选 `c_num` 自定义案件编号/anhao 案号/pr_time 委托时间/judge_data 法官/custom_fields/custom_tag/charge_data 收费方式）。⚠️ process_code/anhao 会**一并建出审理程序行**，否则 OA 的「案件程序/案号」列空白 |
+| PATCH | /cases/{code} | 更新案件（`c_num` 案件编号/process_code/case_mark/anhao/degree/charge_desc/c_amount/w_fee/fee_mark/fee_subject/current_stage_id/anyou/related_process_id 指定审理程序/unit_name+unit_type/stage_text/pr_time 委托时间/judge_data 法官 replace·add·delete/custom_fields/custom_tag/privyc_data 当事人 replace·add·delete/charge_data 收费方式全量替换）⚠️ unit_name 与 unit_type 须同时提供；`c_num`、`pr_time` 不可传空；多程序案件改 anhao/受理单位须传 related_process_id |
 | POST | /cases/{code}/close | 案件结案 / 取消结案（可选 j_time/ja_status/suc_amount；**显式传 null 即取消结案**）⚠️ 律所开启结案审批时不可用 |
 | POST | /cases/{code}/archive | 案件归档 / 取消归档（可选 g_time/g_user/g_address；**显式传 null 即取消归档，三字段一并清空**）⚠️ 律所开启归档审批时不可用 |
 | GET | /cases/{code}/stages | 案件阶段列表 |
@@ -294,9 +294,11 @@ python3 scripts/api.py POST /calendar '{"title":"开庭","htime":"2026-05-10 14:
 
 **必填**：`type`（1-5 整数）+ `privyc_data`（JSON 字符串，至少一个对象含非空 name）。
 
-**自动生成（客户端不要传）**：`case_code`、`c_num`（留空按组织序号生成）、案件名（未传 `case_name` 时优先按 `c_type` 攻防位拼"原告/上诉人 诉 被告/被上诉人"，即使代理被告也不会拼反；未传 `c_type` 时回退按 `type` 拼接，识别不出用"类型+日期"兜底）、主办律师（自动写入 related_worker = PAT 调用者）。
+**自动生成（客户端不要传）**：`case_code`（系统生成的 16 位案件唯一标识，用于路径参数 `{code}`，不可自定义或修改）、案件名（未传 `case_name` 时优先按 `c_type` 攻防位拼"原告/上诉人 诉 被告/被上诉人"，即使代理被告也不会拼反；未传 `c_type` 时回退按 `type` 拼接，识别不出用"类型+日期"兜底）、主办律师（自动写入 related_worker = PAT 调用者）。
 
-**批量导入（Excel/表格）常见可选字段**：`pr_time`（委托时间/接案日期，不传=当天）、`process_code`（案件程序）、`anhao`（案号）、`anyou`、`case_mark`、`judge_data`（法官/承办人员）、`custom_fields`（自定义字段，如"诉请""律师建议"）、`charge_data`（收费方式）。⚠️ **接案日期、法官、案件程序、案号在 Open API 都有原生落点**（`pr_time` / `judge_data` / `process_code` / `anhao`），不要去建自定义字段代替 —— 自定义字段不参与 OA 的办理天数、统计、「承办人员」列以及「案件程序/案号」列。已存在的老案件要补录这些字段，用 `PATCH /cases/{code}`（见下方「法官/承办人员（judge_data）与委托时间（pr_time）」与「案件程序 / 案号：两套存储」）。⚠️ **收费方式 `charge_data` 只给类型即可**（如"风险代理"→ `[{"charge_type":2}]`）：`pay_type`（收费类别）和金额都是可选的，**用户没给的类别/金额不要自行编造**，留空由用户在 OA 补选；同类型重提交不带 `pay_type` 会把类别清回未定。
+**案件编号（`c_num`）自定义与修改**：`c_num` 即 OA 界面的「案件编号」（最大 128 字）。**创建案件时支持自定义传入 `c_num`**，用户指定了编号就原样传给 `POST /cases`；留空（不传/空串）则由系统按组织序号自动生成。**修改已有案件编号**调 `PATCH /cases/{code}` 传 `c_num`（不可传空，更新前先向用户展示原编号 → 新编号确认）。注意区分三个字段：`c_num` = 案件编号（可自定义/修改）、`case_code` = 系统唯一标识（路径 `{code}`，不可改）、`anhao` = 法院/仲裁案号。
+
+**批量导入（Excel/表格）常见可选字段**：`c_num`（案件编号，留空自动生成）、`pr_time`（委托时间/接案日期，不传=当天）、`process_code`（案件程序）、`anhao`（案号）、`anyou`、`case_mark`、`judge_data`（法官/承办人员）、`custom_fields`（自定义字段，如"诉请""律师建议"）、`charge_data`（收费方式）。⚠️ **案件编号、接案日期、法官、案件程序、案号在 Open API 都有原生落点**（`c_num` / `pr_time` / `judge_data` / `process_code` / `anhao`），不要去建自定义字段代替 —— 自定义字段不参与 OA 的案件编号、办理天数、统计、「承办人员」列以及「案件程序/案号」列。已存在的老案件要补录或修改这些字段，用 `PATCH /cases/{code}`（见下方「法官/承办人员（judge_data）与委托时间（pr_time）」与「案件程序 / 案号：两套存储」）。⚠️ **收费方式 `charge_data` 只给类型即可**（如"风险代理"→ `[{"charge_type":2}]`）：`pay_type`（收费类别）和金额都是可选的，**用户没给的类别/金额不要自行编造**，留空由用户在 OA 补选；同类型重提交不带 `pay_type` 会把类别清回未定。
 
 **关键**：`type`（是否我方委托方）与 `c_type`（诉讼地位）互相独立、互不覆盖。创建或修改当事人前，务必确认**我方代理哪一方**（该方 `type=1`，对方 `type=2`）以及各自的**诉讼地位**（`c_type`）；用户纠正代理关系时，直接用 `PATCH /cases/{code}` 的 `privyc_data` 修改 `type` 即可。
 
@@ -475,7 +477,7 @@ AI Agent 可以为案件上传文件、查看附件列表、获取文件访问�
 
 ## 高危操作
 
-- **PATCH /cases/{code}** 中变更 `process_code`（审理程序变更影响流程）、`current_stage_id`（切换当前阶段）、`unit_name`+`unit_type`（变更受理单位）、`pr_time`（变更委托时间/接案日期，影响办理天数与统计口径）→ 均需先向用户确认
+- **PATCH /cases/{code}** 中变更 `c_num`（修改案件编号）、`process_code`（审理程序变更影响流程）、`current_stage_id`（切换当前阶段）、`unit_name`+`unit_type`（变更受理单位）、`pr_time`（变更委托时间/接案日期，影响办理天数与统计口径）→ 均需先向用户确认
 - **PATCH /cases/{code}** 传 `judge_data`（写入/改派法官，replace 会**全量覆盖**该程序下的法官）→ 替换前先把现有法官列给用户确认，避免误删
 - **POST /cases** 创建案件属写操作 → 创建前必须向用户展示案件名、当事人、类型等人类可读信息并确认
 - **POST /cases/{code}/close**（结案）、**POST /cases/{code}/archive**（归档）→ 属案件状态变更，调用前必须向用户确认案件（案件名/案号）与日期
@@ -483,7 +485,7 @@ AI Agent 可以为案件上传文件、查看附件列表、获取文件访问�
 
 > ⚠️ **传参禁忌（结案/归档专属）**：结案/归档端点的参数是**三态**的 —— 不传 = 不动该字段，传 `null`/`""` = **清空该字段**。只想改结案状态或胜诉金额时，**不要传 `j_time` 键**，否则等于取消结案。不要用空字符串"占位"。
 >
-> ⚠️ **别把三态套路套到 `pr_time` 上**：`PATCH /cases/{code}` 的 `pr_time` 是**两态**参数 —— 不传 = 不动，一旦传了就必须是合法日期（`YYYY-MM-DD` 或 `YYYY-MM-DD HH:MM:SS`）；传 `null`/`""` 会直接报错 `委托时间不能为空`。委托时间不允许被 API 清空，要清空请去 OA 网页端。
+> ⚠️ **别把三态套路套到 `pr_time` / `c_num` 上**：`PATCH /cases/{code}` 的 `pr_time` 与 `c_num` 均为**两态**参数 —— 不传 = 不动，一旦传了就必须是合法非空值；传 `null`/`""` 会直接报错（`委托时间不能为空` / `案件编号不能为空`）。二者均不允许被 API 清空，要清空请去 OA 网页端。
 >
 > ⚠️ **审批门控**：案件所属律所若开启了结案/归档审批，这两个端点会被拒绝。此时**不要重试、不要改用其它端点绕过**，直接把后端返回的中文提示转述给用户，引导其到 OA 网页端提交审批申请。
 
@@ -513,6 +515,9 @@ AI Agent 可以为案件上传文件、查看附件列表、获取文件访问�
 | "张三案件进度" | 搜索案件 | `GET "/cases?keyword=张三"` |
 | "在办案件" | 筛选状态 | `GET "/cases?g_status=1"`（只取首页，命中数看 total） |
 | "创建案件：张三诉李四，民事借款纠纷（我方代理原告）" | 创建案件（代理原告） | `GET /enums` → 收集 type/当事人 → 确认 → `POST /cases '{"type":1,"privyc_data":"[{\"name\":\"张三\",\"type\":1,\"c_type\":\"原告\"},{\"name\":\"李四\",\"type\":2,\"c_type\":\"被告\"}]","anyou":"借款纠纷"}'` |
+| "新建一个民事案件，编号设为 AJ-2026-001，张三诉李四" | 创建案件（自定义编号） | `GET /enums` → 确认 → `POST /cases '{"type":1,"c_num":"AJ-2026-001","privyc_data":"[{\"name\":\"张三\",\"type\":1,\"c_type\":\"原告\"},{\"name\":\"李四\",\"type\":2,\"c_type\":\"被告\"}]"}'`（留空 `c_num` 则自动生成） |
+| "把案件ABC123的案件编号改成 LS-2026-088" | 修改案件编号 | 确认原编号 → 新编号 → `PATCH /cases/ABC123 '{"c_num":"LS-2026-088"}'`（不可传空） |
+| "查一下编号 LS-2026-088 的案件" | 按案件编号搜索 | `GET "/cases?keyword=LS-2026-088"`（列表同时匹配案件名与 `c_num`，返回项含 `c_num` 与 `case_code`） |
 | "新建一个民事案件，原告稀庆峰，被告俞越，我方代理被告" | 创建案件（代理被告） | `GET /enums` → 确认 → `POST /cases '{"type":1,"privyc_data":"[{\"name\":\"稀庆峰\",\"type\":2,\"c_type\":\"原告\"},{\"name\":\"俞越\",\"type\":1,\"c_type\":\"被告\"}]"}'`（被告传 `type:1`，案件名仍自动拼「稀庆峰 诉 俞越」） |
 | "登记一个刑事案件" | 创建案件（仅一方） | `GET /enums` → 收集当事人 → 确认 → `POST /cases '{"type":4,"privyc_data":"[{\"name\":\"某某\",\"type\":1,\"c_type\":\"被告人\"}]"}'` |
 | "案件ABC123详情" | 案件详情 | `GET /cases/ABC123` |
